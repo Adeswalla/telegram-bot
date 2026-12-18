@@ -61,7 +61,7 @@ Shareable event archives (JSONL captures produced by the archive helpers) can be
 ### Health Reporting
 - `HEALTH_HOST` & `HEALTH_PORT`: Binds a local HTTP endpoint for health probes (e.g., Kubernetes liveness probes). Set port to 0 to disable.
 - `HEALTH_STALE_MS`: Marks the health endpoint as degraded if no successful poll completes within this window (e.g., 90000ms).
-- `HEALTH_AUTH_TOKEN`: Optional bearer token; all health-lister routes, including the Atom feed, require it when set. Required in practice when binding beyond loopback.
+- `HEALTH_AUTH_TOKEN`: Optional bearer token; all health-lister routes, including the Atom feed, require it when set. Required in practice when binding beyond loopback. Authorization headers are limited to 4096 UTF-8 bytes; malformed or mismatched tokens return 401.
 
 ### Read-only Atom Feed
 - `ATOM_FEED_ENABLED`: Enables `GET /atom` on the health listener. Defaults to `false`.
